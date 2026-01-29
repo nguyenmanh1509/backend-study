@@ -1,0 +1,65 @@
+doctype html 
+html 
+    head 
+        title Update User 
+    body 
+        h2 Update user 
+        form(action=`/update-user/${showUser._id}` method="post") 
+            input(type="text" name="username" value=showUser.username)
+            input(type="text" name="fullname" value=showUser.fullname)
+            select(name="role")
+                option(value="admin" selected=showUser.role==="admin") Administrator 
+                option(value="student" selected=showUser.role==="user") User
+                option(value="lecturer" selected=showUser.role==="journalist") Nhà báo 
+            input(type="submit" value="Save")
+        
+
+        style.
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f2f2f2;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+            }
+
+            h2 {
+                text-align: center;
+                color: #333;
+            }
+
+            form {
+                background-color: #fff;
+                padding: 20px 30px;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                display: flex;
+                flex-direction: column;
+                width: 300px;
+            }
+
+            input[type="text"],
+            select {
+                padding: 10px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+
+            input[type="submit"] {
+                padding: 10px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 16px;
+                transition: background-color 0.3s;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }

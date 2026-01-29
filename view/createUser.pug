@@ -1,0 +1,29 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Tạo người dùng
+    link(rel="stylesheet", href="/static/createUser.css")
+  body
+    .page
+      .card
+        .card__header
+          h2 Tạo người dùng mới
+          a.back-link(href="/list-users") ← Danh sách user
+        form.create-user-form(action="/create-user" method="post")
+          label.form-field
+            span Nhập username
+            input(type="text" name="username" required)
+          label.form-field
+            span Họ và tên
+            input(type="text" name="fullname" required)
+          label.form-field
+            span Role
+            select(name="role" required)
+              option(value="admin") Administrator
+              option(value="journalist") Nhà báo
+          label.form-field
+            span Mật khẩu
+            input(type="password" name="password" placeholder="••••••" minlength="6" required)
+          button.btn-submit(type="submit") Tạo tài khoản

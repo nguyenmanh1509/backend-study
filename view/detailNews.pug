@@ -1,0 +1,38 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= detailNews.title || "Chi tiết tin tức"
+    link(href="/static/detailNews.css" rel="stylesheet")
+    
+  body
+    .detail-container
+      a.detail-back(href="/") ← Quay lại trang chủ
+      
+      if detailNews
+        .detail-header
+          h1= detailNews.title
+          
+          .detail-meta
+            .detail-meta-item
+              span 
+              span.detail-meta-date= (detailNews.createdAt ? new Date(detailNews.createdAt).toLocaleDateString('vi-VN', { year: 'numeric', month: 'long', day: 'numeric' }) : 'Không rõ')
+
+        if detailNews.img
+          img.detail-image(src=detailNews.img alt=detailNews.title)
+        else
+          .detail-image-placeholder 📰
+
+        .detail-content
+          | !{detailNews.content}
+
+      else
+        .no-news
+          h3 Không tìm thấy tin tức
+          p Bài viết mà bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.
+          a.detail-back(href="/") ← Quay lại trang chủ
+
+    .footer
+      p © 2025 Tin tức mới nhất.
+

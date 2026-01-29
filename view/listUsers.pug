@@ -1,0 +1,38 @@
+doctype html
+html
+  head
+    title List User
+   
+    link(rel="stylesheet", href="/static/style.css")
+
+  body
+    if user
+      .user-info
+        span.role-badge= user.username
+        a.logout-btn(href="/logout",onclick="return confirm('Bạn có chắc muốn đăng xuất?')") Đăng xuất
+    h2 All Users
+    p
+      a(href="/create-user") Create New User
+    p   
+      a(href="/list-news") ListNews
+    
+
+    table
+      thead
+        tr
+          th Username
+          th Fullname
+          th Role
+          th Actions
+
+      tbody
+        each u in ListUsers
+          tr
+            td= u.username
+            td= u.fullname
+            td= u.role
+            td
+              a(href=`/update-user/${u._id}`) Update
+              a(href=`/delete-user/${u._id}` onclick="return confirm('Bạn có chắc muốn xóa không?')") Delete
+
+

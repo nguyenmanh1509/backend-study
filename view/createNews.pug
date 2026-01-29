@@ -1,0 +1,49 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Tạo bài viết mới
+  
+    link(href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet")
+   
+    link(href="/static/createNews.css" rel="stylesheet")
+
+  body
+    h2  Tạo bài viết mới
+
+    if error
+      p.error= error
+    if success
+      p.success= success
+
+    form(action="/create-news" method="POST" enctype="multipart/form-data")
+      label(for="title") Tiêu đề:
+      input(type="text" name="title" id="title" placeholder="Nhập tiêu đề")
+
+      label(for="img") Ảnh minh họa:
+      input(type="file" name="img" id="img" accept="image/*")
+
+      label Nội dung:
+      #editor
+
+      input(type="hidden" name="content" id="content")
+
+      button(type="submit") Đăng bài viết
+
+    //- Nhúng Quill JS
+    script(src="https://cdn.quilljs.com/1.3.6/quill.min.js")
+    script.
+      const quill = new Quill('#editor', {
+        theme: 'snow',
+        placeholder: 'Nhập nội dung bài viết...',
+      });
+
+       console.log("Quill initialized:", quill);
+       
+      const form = document.querySelector('form');
+      form.onsubmit = function () {
+        const html = quill.root.innerHTML;
+        document.getElementById('content').value = html;
+        return true; 
+      };

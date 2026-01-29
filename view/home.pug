@@ -1,0 +1,30 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Tin tức mới nhất
+    link(rel="stylesheet", href="/static/home.css")
+
+  body
+    .container
+      header.header
+        h1  Tin tức mới nhất
+        p Khám phá những câu chuyện và thông tin hấp dẫn nhất
+
+      .news-grid
+        each news in NewsHome
+          .news-card
+            if news.img
+              img.news-image(src=news.img, alt=news.title)
+            
+            
+            .news-content
+              h3.news-title= news.title
+              .news-excerpt !{news.content}
+              .news-meta
+                span.news-date= news.createdAt ? new Date(news.createdAt).toLocaleDateString('vi-VN') : ''
+                a.read-more(href=`/detail-news/${news._id}`) Đọc thêm
+
+      footer.footer
+        p  2025 Tin tức mới nhất. 

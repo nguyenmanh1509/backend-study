@@ -1,0 +1,99 @@
+/* ==== Tổng thể trang ==== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==== Khung chính ==== */
+form {
+    background: #fff;
+    width: 700px;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+/* ==== Label và Input ==== */
+label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #444;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="file"]:focus {
+    border-color: #3498db;
+}
+
+/* ==== Quill Editor ==== */
+#editor {
+    background: #fff;
+    min-height: 250px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* ==== Button ==== */
+button {
+    padding: 12px 18px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+/* ==== Thông báo ==== */
+p.error {
+    color: #e74c3c;
+    font-weight: 600;
+    text-align: center;
+}
+
+p.success {
+    color: #27ae60;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 768px) {
+    form {
+        width: 90%;
+        padding: 25px;
+    }
+}
